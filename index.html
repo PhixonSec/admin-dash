@@ -14,7 +14,14 @@
 <body>
 <header class="bar">
   <div class="brand">PHIX<span>ON</span> <em>ADMIN</em></div>
-  <button id="signout" class="ghost" type="button" hidden>Sign out</button>
+  <nav id="tabs" class="tabs" aria-label="Views" hidden>
+    <button type="button" class="tab on" data-tab="overview">Overview</button>
+    <button type="button" class="tab" data-tab="inbox">Inbox <span id="new-count" class="pill" hidden></span></button>
+  </nav>
+  <div class="barright">
+    <span id="updated" class="muted" role="status"></span>
+    <button id="signout" class="ghost" type="button" hidden>Sign out</button>
+  </div>
 </header>
 
 <main>
@@ -29,18 +36,48 @@
   </section>
 
   <section id="app-view" hidden>
-    <div class="toolbar">
-      <div id="filters" class="chips" role="group" aria-label="Filter">
-        <button type="button" class="chip on" data-filter="all">All</button>
-        <button type="button" class="chip" data-filter="new">New</button>
-        <button type="button" class="chip" data-filter="handled">Handled</button>
-      </div>
-      <div class="right"><span id="count" class="muted"></span><button id="refresh" class="ghost" type="button">Refresh</button></div>
-    </div>
     <p id="app-error" class="err" role="alert"></p>
-    <div class="split">
-      <div id="list" class="list" role="list"></div>
-      <article id="detail" class="detail" aria-live="polite"><p class="muted">Select a message.</p></article>
+
+    <div id="overview-view">
+      <div id="kpis" class="kpis"></div>
+      <div class="charts">
+        <div class="card wide"><h3>Submissions, last 30 days</h3><div id="chart-time"></div></div>
+        <div class="card"><h3>Pipeline</h3><div id="chart-status"></div></div>
+        <div class="card"><h3>By service</h3><div id="chart-service"></div></div>
+        <div class="card"><h3>By company size</h3><div id="chart-size"></div></div>
+      </div>
+      <p class="muted hint">Click any bar, segment or tile to open the inbox filtered to it.</p>
+    </div>
+
+    <div id="inbox-view" hidden>
+      <div class="toolbar">
+        <input id="q" type="search" placeholder="Search name, company, message…" aria-label="Search">
+        <select id="f-status" aria-label="Status"></select>
+        <select id="f-dept" aria-label="Department"></select>
+        <select id="f-category" aria-label="Category"></select>
+        <select id="f-priority" aria-label="Priority"></select>
+        <select id="f-sort" aria-label="Sort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="priority">Priority first</option>
+        </select>
+        <div class="right"><span id="count" class="muted"></span><button id="export" class="ghost" type="button">Export CSV</button><button id="refresh" class="ghost" type="button">Refresh</button></div>
+      </div>
+      <div id="active-filters" class="chips"></div>
+      <div id="bulk" class="bulk" hidden>
+        <label class="inline"><input id="chk-all" type="checkbox"> All in view</label>
+        <span id="bulk-count" class="muted"></span>
+        <select id="b-status" aria-label="Set status for selected"></select>
+        <select id="b-department" aria-label="Set department for selected"></select>
+        <select id="b-category" aria-label="Set category for selected"></select>
+        <button id="b-delete" class="ghost danger" type="button">Delete</button>
+        <button id="b-clear" class="ghost" type="button">Clear</button>
+      </div>
+      <div class="split">
+        <div id="list" class="list" role="list"></div>
+        <article id="detail" class="detail" aria-live="polite"></article>
+      </div>
+      <p class="muted hint">Shortcuts: j / k move · e close · i in progress · x select · / search</p>
     </div>
   </section>
 </main>
