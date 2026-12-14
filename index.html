@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Phixon — Admin</title>
+<link rel="icon" type="image/x-icon" href="icon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">PHIX<span>ON</span> <em>ADMIN</em></div>
+  <button id="signout" class="ghost" type="button" hidden>Sign out</button>
+</header>
+
+<main>
+  <section id="login-view" class="login">
+    <h1>Sign in</h1>
+    <form id="login-form" class="form" autocomplete="on">
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p id="login-error" class="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="app-view" hidden>
+    <div class="toolbar">
+      <div id="filters" class="chips" role="group" aria-label="Filter">
+        <button type="button" class="chip on" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="new">New</button>
+        <button type="button" class="chip" data-filter="handled">Handled</button>
+      </div>
+      <div class="right"><span id="count" class="muted"></span><button id="refresh" class="ghost" type="button">Refresh</button></div>
+    </div>
+    <p id="app-error" class="err" role="alert"></p>
+    <div class="split">
+      <div id="list" class="list" role="list"></div>
+      <article id="detail" class="detail" aria-live="polite"><p class="muted">Select a message.</p></article>
+    </div>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
