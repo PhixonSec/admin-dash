@@ -5,7 +5,7 @@ import { encrypt } from './_crypto.js';
 
 const ENUM = {
   status: ['new', 'in_progress', 'closed'],
-  department: ['red_team', 'grc', 'hardware', 'antivirus', 'general'],
+  department: ['red_team', 'grc', 'malware', 'antivirus', 'general'],
   category: ['', 'lead', 'support', 'partnership', 'spam', 'other'],
   priority: ['low', 'normal', 'high'],
 };
